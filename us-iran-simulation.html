@@ -1,1 +1,1303 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>OPERATION ANALYSIS: US–Iran Ground Invasion Simulation</title><link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"><style>:root{--bg:#030a04;--panel:#070f08;--border:#1a3a1e;--green:#00ff41;--green-dim:#00a828;--green-faint:#003a10;--amber:#ffb300;--red:#ff2929;--red-dim:#8b0000;--blue:#00cfff;--white:#d4e8d4;--muted:#4a6a4e;--grid:rgba(0,255,65,0.04);}*{margin:0;padding:0;box-sizing:border-box;}body{background:var(--bg);color:var(--white);font-family:'Share Tech Mono',monospace;font-size:13px;line-height:1.6;overflow-x:hidden;}body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.08) 2px,rgba(0,0,0,0.08) 4px);pointer-events:none;z-index:9999;}body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}.container{max-width:1400px;margin:0 auto;padding:20px;position:relative;z-index:1;}.header{border:1px solid var(--green);padding:20px 30px;margin-bottom:20px;position:relative;background:linear-gradient(180deg,rgba(0,255,65,0.05) 0%,transparent 100%);animation:borderPulse 4s ease-in-out infinite;}@keyframes borderPulse{0%,100%{box-shadow:0 0 10px rgba(0,255,65,0.2),inset 0 0 10px rgba(0,255,65,0.05);}50%{box-shadow:0 0 25px rgba(0,255,65,0.4),inset 0 0 20px rgba(0,255,65,0.1);}}.header-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}.classification{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:4px;color:var(--red);border:1px solid var(--red);padding:3px 10px;animation:classFlicker 2s ease-in-out infinite;}@keyframes classFlicker{0%,90%,100%{opacity:1;}95%{opacity:0.6;}}.disclaimer-badge{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:2px;color:var(--amber);border:1px solid var(--amber);padding:3px 8px;font-weight:600;}.header h1{font-family:'Orbitron',monospace;font-size:clamp(18px,3vw,32px);font-weight:900;color:var(--green);letter-spacing:3px;text-shadow:0 0 20px rgba(0,255,65,0.5);line-height:1.2;}.header-sub{font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--muted);letter-spacing:3px;margin-top:5px;}.sim-meta{display:flex;gap:30px;margin-top:15px;font-size:11px;color:var(--muted);}.sim-meta span{color:var(--green-dim);}.disclaimer-box{border:1px solid var(--amber);background:rgba(255,179,0,0.05);padding:12px 18px;margin-bottom:20px;font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--amber);line-height:1.5;}.disclaimer-box strong{font-weight:700;}.control-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;}.phase-btn{font-family:'Share Tech Mono',monospace;font-size:11px;padding:8px 16px;background:var(--panel);border:1px solid var(--border);color:var(--muted);cursor:pointer;letter-spacing:1px;transition:all 0.2s;position:relative;overflow:hidden;}.phase-btn::before{content:'';position:absolute;top:0;left:-100%;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(0,255,65,0.1),transparent);transition:left 0.3s;}.phase-btn:hover::before{left:100%;}.phase-btn.active,.phase-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-faint);box-shadow:0 0 10px rgba(0,255,65,0.2);}.phase-btn.active{box-shadow:0 0 15px rgba(0,255,65,0.4);}.run-btn{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;padding:8px 20px;background:var(--green-faint);border:1px solid var(--green);color:var(--green);cursor:pointer;transition:all 0.2s;margin-left:auto;}.run-btn:hover{background:rgba(0,255,65,0.15);box-shadow:0 0 20px rgba(0,255,65,0.4);}.grid-main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:15px;}.grid-wide{display:grid;grid-template-columns:2fr 1fr;gap:15px;margin-bottom:15px;}.grid-triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:15px;}.grid-full{margin-bottom:15px;}.panel{border:1px solid var(--border);background:var(--panel);padding:16px;position:relative;transition:border-color 0.3s;}.panel:hover{border-color:#2a5a2e;}.panel-title{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--green-dim);text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--green-faint);display:flex;align-items:center;gap:8px;}.panel-title::before{content:'▶';font-size:8px;color:var(--green);}.force-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}.force-label{width:130px;font-size:11px;color:var(--muted);flex-shrink:0;}.force-bars{flex:1;display:flex;gap:3px;align-items:center;}.bar-us{height:14px;background:linear-gradient(90deg,#0040ff,#0080ff);position:relative;min-width:2px;transition:width 1s ease;}.bar-ir{height:14px;background:linear-gradient(90deg,#cc2200,#ff3300);position:relative;min-width:2px;transition:width 1s ease;}.bar-divider{width:2px;height:20px;background:var(--green-dim);flex-shrink:0;}.force-val{font-size:11px;width:60px;text-align:right;flex-shrink:0;}.val-us{color:#4499ff;}.val-ir{color:#ff6644;}.timeline-item{display:flex;gap:15px;margin-bottom:14px;position:relative;}.timeline-item::before{content:'';position:absolute;left:38px;top:20px;bottom:-14px;width:1px;background:var(--border);}.timeline-item:last-child::before{display:none;}.tl-day{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;color:var(--green);width:50px;flex-shrink:0;padding-top:2px;}.tl-marker{width:16px;height:16px;border:2px solid var(--green-dim);flex-shrink:0;margin-top:2px;position:relative;background:var(--bg);}.tl-marker.hot{border-color:var(--red);background:rgba(255,41,41,0.2);}.tl-marker.warn{border-color:var(--amber);background:rgba(255,179,0,0.2);}.tl-marker.info{border-color:var(--blue);background:rgba(0,207,255,0.1);}.tl-content h4{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:var(--white);letter-spacing:1px;}.tl-content p{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5;}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}.stat-block{border:1px solid var(--green-faint);padding:10px;background:rgba(0,255,65,0.02);}.stat-val{font-family:'Orbitron',monospace;font-size:22px;font-weight:700;color:var(--green);display:block;text-shadow:0 0 10px rgba(0,255,65,0.3);}.stat-val.red{color:var(--red);text-shadow:0 0 10px rgba(255,41,41,0.3);}.stat-val.amber{color:var(--amber);text-shadow:0 0 10px rgba(255,179,0,0.3);}.stat-val.blue{color:var(--blue);text-shadow:0 0 10px rgba(0,207,255,0.3);}.stat-label{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:2px;font-family:'Rajdhani',sans-serif;font-weight:600;text-transform:uppercase;}.risk-item{margin-bottom:12px;}.risk-header{display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px;}.risk-name{color:var(--white);}.risk-pct{font-family:'Orbitron',monospace;font-size:12px;}.risk-pct.critical{color:var(--red);}.risk-pct.high{color:var(--amber);}.risk-pct.med{color:#ffdd00;}.risk-pct.low{color:var(--green);}.risk-track{height:6px;background:var(--green-faint);position:relative;overflow:hidden;}.risk-fill{height:100%;position:relative;transition:width 1.5s ease;}.risk-fill.critical{background:linear-gradient(90deg,var(--red-dim),var(--red));}.risk-fill.high{background:linear-gradient(90deg,#996600,var(--amber));}.risk-fill.med{background:linear-gradient(90deg,#887700,#ffdd00);}.risk-fill.low{background:linear-gradient(90deg,#green-dim),var(--green);}.outcome-table{width:100%;border-collapse:collapse;font-size:11px;}.outcome-table th{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:10px;letter-spacing:2px;color:var(--green-dim);text-align:left;padding:6px 10px;border-bottom:1px solid var(--border);text-transform:uppercase;}.outcome-table td{padding:8px 10px;border-bottom:1px solid rgba(26,58,30,0.5);vertical-align:top;color:var(--muted);line-height:1.5;}.outcome-table tr:hover td{background:rgba(0,255,65,0.02);}.outcome-table td:first-child{color:var(--white);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:12px;letter-spacing:1px;white-space:nowrap;}.tag{display:inline-block;padding:1px 7px;font-size:9px;letter-spacing:1px;font-family:'Rajdhani',sans-serif;font-weight:700;border-radius:0;text-transform:uppercase;}.tag-red{background:rgba(255,41,41,0.15);border:1px solid var(--red);color:var(--red);}.tag-amber{background:rgba(255,179,0,0.15);border:1px solid var(--amber);color:var(--amber);}.tag-green{background:rgba(0,255,65,0.1);border:1px solid var(--green-dim);color:var(--green);}.tag-blue{background:rgba(0,207,255,0.1);border:1px solid var(--blue);color:var(--blue);}.intel-item{padding:8px 0;border-bottom:1px solid var(--green-faint);font-size:11px;color:var(--muted);line-height:1.5;}.intel-item:last-child{border-bottom:none;}.intel-item strong{color:var(--white);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:12px;letter-spacing:1px;display:block;margin-bottom:2px;}.phase-content{display:none;}.phase-content.visible{display:block;}.theater-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}.theater-zone{border:1px solid var(--border);padding:10px;background:rgba(0,0,0,0.3);position:relative;overflow:hidden;}.theater-zone::before{content:attr(data-zone);position:absolute;top:0;right:0;font-size:9px;padding:2px 6px;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;}.zone-hot::before{background:rgba(255,41,41,0.3);color:var(--red);}.zone-active::before{background:rgba(255,179,0,0.3);color:var(--amber);}.zone-prep::before{background:rgba(0,207,255,0.2);color:var(--blue);}.theater-zone h4{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px;margin-top:6px;}.theater-zone p{font-size:10px;color:var(--muted);line-height:1.5;}.conclusion-box{border:1px solid var(--red);background:rgba(255,41,41,0.04);padding:20px;margin-bottom:15px;}.conclusion-box h3{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--red);letter-spacing:2px;margin-bottom:12px;text-shadow:0 0 10px rgba(255,41,41,0.3);}.conclusion-box p{font-size:12px;color:var(--white);line-height:1.7;margin-bottom:8px;}.conclusion-box p:last-child{margin-bottom:0;color:var(--muted);}.cursor{animation:blink 1s step-end infinite;}@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}.loading-bar{height:2px;background:var(--green-faint);overflow:hidden;margin-bottom:20px;}.loading-fill{height:100%;background:var(--green);width:0%;animation:loadUp 2s ease forwards;box-shadow:0 0 10px var(--green);}@keyframes loadUp{to{width:100%;}}.status-bar{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);margin-bottom:15px;padding:6px 12px;border:1px solid var(--border);background:rgba(0,0,0,0.3);}.status-bar .live{display:flex;align-items:center;gap:6px;color:var(--red);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;}.live-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:liveDot 1s ease-in-out infinite;}@keyframes liveDot{0%,100%{opacity:1;}50%{opacity:0.2%;}.footnote{border-top:1px solid var(--border);padding-top:15px;margin-top:20px;font-size:10px;color:var(--muted);line-height:1.7;font-family:'Rajdhani',sans-serif;}@media (max-width:900px){.grid-main,.grid-triple,.grid-wide{grid-template-columns:1fr;}.theater-grid{grid-template-columns:1fr 1fr;}}</style></head><body><div class="container"><div class="header"><div class="header-top"><div class="classification">⚠ ANALYTICAL SIMULATION — NOT CLASSIFIED</div><div class="disclaimer-badge">EDUCATIONAL / RESEARCH USE</div></div><h1>OPERATION ANALYSIS<br>U.S.–IRAN GROUND INVASION SIMULATION</h1><div class="header-sub">STRATEGIC WARGAME · BASED ON OPEN-SOURCE MILITARY & GEOPOLITICAL DATA · 2024 BASELINE</div><div class="sim-meta"><div>MODEL: <span>CONVENTIONAL GROUND INVASION (NO NBC)</span></div><div>THEATER: <span>IRANIAN TERRITORY + REGIONAL</span></div><div>CONFIDENCE: <span>MEDIUM (HIGH UNCERTAINTY)</span></div><div>SOURCES: <span>IISS · SIPRI · CRS · RAND · CSIS</span></div></div></div><div class="disclaimer-box"><strong>⚠ ANALYTICAL DISCLAIMER:</strong> This is a hypothetical strategic simulation for educational, research, and policy analysis purposes. It is based entirely on open-source data from think tanks, defense analysts, and academic institutions. It does not represent operational military plans, classified information, or advocacy for military action.</div><div class="status-bar"><div class="live"><div class="live-dot"></div>SIMULATION RUNNING</div><div>THEATER: SOUTHWEST ASIA | SCENARIO: CONVENTIONAL GROUND INVASION | PHASE: ALL</div><div id="clock">T+00:00:00</div></div><div class="loading-bar"><div class="loading-fill"></div></div><div class="control-bar"><div style="font-size:11px;color:var(--muted);margin-right:5px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:2px;">SELECT PHASE:</div><button class="phase-btn active" onclick="showPhase('all')">ALL PHASES</button><button class="phase-btn" onclick="showPhase('buildup')">I · BUILD-UP</button><button class="phase-btn" onclick="showPhase('air')">II · AIR CAMPAIGN</button><button class="phase-btn" onclick="showPhase('ground')">III · GROUND WAR</button><button class="phase-btn" onclick="showPhase('irregular')">IV · INSURGENCY</button><button class="phase-btn" onclick="showPhase('outcome')">V · OUTCOMES</button></div><div id="phase-all" class="phase-content visible"><div class="grid-wide"><div class="panel"><div class="panel-title">FORCE COMPARISON — U.S. vs IRAN (2024 DATA)</div><div style="display:flex;gap:15px;margin-bottom:10px;font-size:10px;"><div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:8px;background:linear-gradient(90deg,#0040ff,#0080ff);"></div> <span style="color:#4499ff;">UNITED STATES</span></div><div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:8px;background:linear-gradient(90deg,#cc2200,#ff3300);"></div> <span style="color:#ff6644;">IRAN (IRGC + ARTESH)</span></div></div><div class="force-row"><div class="force-label">Active Personnel</div><div class="force-bars"><div class="bar-us" style="width:80px;"></div><div class="bar-divider"></div><div class="bar-ir" style="width:60px;"></div></div><div class="force-val val-us">1.3M</div><div class="force-val val-ir">610K</div></div><div class="force-row"><div class="force-label">Combat Aircraft</div><div class="force-bars"><div class="bar-us" style="width:120px;"></div><div class="bar-divider"></div><div class="bar-ir" style="width:20px;"></div></div><div class="force-val val-us">~2,085</div><div class="force-val val-ir">~350</div></div><div class="force-row"><div class="force-label">Defense Budget</div><div class="force-bars"><div class="bar-us" style="width:140px;"></div><div class="bar-divider"></div><div class="bar-ir" style="width:10px;"></div></div><div class="force-val val-us">$886B</div><div class="force-val val-ir">~$10B</div></div><div style="margin-top:14px;font-size:10px;color:var(--muted);line-height:1.6;border-top:1px solid var(--green-faint);padding-top:10px;"><strong style="color:var(--amber);">KEY ASYMMETRY:</strong> Iran cannot match U.S. conventional air/sea power. Iran's strategy is asymmetric warfare, proxy escalation, and denial/disruption.</div></div><div class="panel"><div class="panel-title">TERRAIN & GEOGRAPHY</div><div class="intel-item"><strong>Iran — 1.648M km²</strong> Vast deserts, mountain ranges, and dense urban centers.</div><div class="intel-item"><strong>Zagros Mountains</strong> Critical terrain advantage for Iranian defenders.</div><div class="intel-item"><strong>Urban Centers</strong> Tehran (16M), Mashhad (3.4M), Isfahan (2.2M).</div></div></div><div class="conclusion-box"><h3>⬛ SIMULATION CONCLUSION: STRATEGIC ASSESSMENT</h3><p>Based on available open-source military analysis, a full U.S. ground invasion of Iran represents one of the most strategically dangerous operations for the United States military.</p><p>The Iraq War of 2003 provides the closest analog: the U.S. defeated the Iraqi military in weeks, but spent 20 years in a war it ultimately did not win at a cost of ~$3 trillion. Iran presents a problem 4–8× more complex by virtually every metric.</p><p><em>Note: This simulation does not account for nuclear, biological, or chemical weapon scenarios (NBC), which would alter outcomes catastrophically.</em></p></div><div class="footnote"><strong>SOURCES & METHODOLOGY:</strong> Force data from IISS Military Balance 2024, SIPRI Arms Transfers Database. This simulation was produced for analytical and educational purposes only. <span class="cursor">_</span></div></div></div><script>const start=Date.now();setInterval(()=>{const elapsed=Math.floor((Date.now()-start)/1000);const h=String(Math.floor(elapsed/3600)).padStart(2,'0');const m=String(Math.floor((elapsed%3600)/60)).padStart(2,'0');const s=String(elapsed%60).padStart(2,'0');document.getElementById('clock').textContent=`T+${h}:${m}:${s}`;},1000);function showPhase(phase){document.querySelectorAll('.phase-btn').forEach(b=>b.classList.remove('active'));event.target.classList.add('active');}</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERATION ANALYSIS: US–Iran Ground Invasion Simulation</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #030a04;
+    --panel: #070f08;
+    --border: #1a3a1e;
+    --green: #00ff41;
+    --green-dim: #00a828;
+    --green-faint: #003a10;
+    --amber: #ffb300;
+    --red: #ff2929;
+    --red-dim: #8b0000;
+    --blue: #00cfff;
+    --white: #d4e8d4;
+    --muted: #4a6a4e;
+    --grid: rgba(0,255,65,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Scanlines overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Grid bg */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    border: 1px solid var(--green);
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    position: relative;
+    background: linear-gradient(180deg, rgba(0,255,65,0.05) 0%, transparent 100%);
+    animation: borderPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes borderPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(0,255,65,0.2), inset 0 0 10px rgba(0,255,65,0.05); }
+    50% { box-shadow: 0 0 25px rgba(0,255,65,0.4), inset 0 0 20px rgba(0,255,65,0.1); }
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .classification {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 3px 10px;
+    animation: classFlicker 2s ease-in-out infinite;
+  }
+
+  @keyframes classFlicker {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.6; }
+  }
+
+  .disclaimer-badge {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    padding: 3px 8px;
+    font-weight: 600;
+  }
+
+  .header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(18px, 3vw, 32px);
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px rgba(0,255,65,0.5);
+    line-height: 1.2;
+  }
+
+  .header-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    margin-top: 5px;
+  }
+
+  .sim-meta {
+    display: flex;
+    gap: 30px;
+    margin-top: 15px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .sim-meta span { color: var(--green-dim); }
+
+  /* DISCLAIMER */
+  .disclaimer-box {
+    border: 1px solid var(--amber);
+    background: rgba(255,179,0,0.05);
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    color: var(--amber);
+    line-height: 1.5;
+  }
+
+  .disclaimer-box strong { font-weight: 700; }
+
+  /* CONTROL PANEL */
+  .control-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .phase-btn {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    padding: 8px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(0,255,65,0.1), transparent);
+    transition: left 0.3s;
+  }
+
+  .phase-btn:hover::before { left: 100%; }
+
+  .phase-btn.active, .phase-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: var(--green-faint);
+    box-shadow: 0 0 10px rgba(0,255,65,0.2);
+  }
+
+  .phase-btn.active {
+    box-shadow: 0 0 15px rgba(0,255,65,0.4);
+  }
+
+  .run-btn {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 8px 20px;
+    background: var(--green-faint);
+    border: 1px solid var(--green);
+    color: var(--green);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: auto;
+  }
+
+  .run-btn:hover {
+    background: rgba(0,255,65,0.15);
+    box-shadow: 0 0 20px rgba(0,255,65,0.4);
+  }
+
+  /* GRID LAYOUT */
+  .grid-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .grid-wide {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .grid-triple {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .grid-full {
+    margin-bottom: 15px;
+  }
+
+  /* PANELS */
+  .panel {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 16px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .panel:hover { border-color: #2a5a2e; }
+
+  .panel-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--green-dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--green-faint);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-title::before {
+    content: '▶';
+    font-size: 8px;
+    color: var(--green);
+  }
+
+  /* FORCE COMPARISON */
+  .force-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .force-label {
+    width: 130px;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .force-bars {
+    flex: 1;
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+
+  .bar-us {
+    height: 14px;
+    background: linear-gradient(90deg, #0040ff, #0080ff);
+    position: relative;
+    min-width: 2px;
+    transition: width 1s ease;
+  }
+
+  .bar-ir {
+    height: 14px;
+    background: linear-gradient(90deg, #cc2200, #ff3300);
+    position: relative;
+    min-width: 2px;
+    transition: width 1s ease;
+  }
+
+  .bar-divider {
+    width: 2px;
+    height: 20px;
+    background: var(--green-dim);
+    flex-shrink: 0;
+  }
+
+  .force-val {
+    font-size: 11px;
+    width: 60px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .val-us { color: #4499ff; }
+  .val-ir { color: #ff6644; }
+
+  /* TIMELINE */
+  .timeline-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 38px;
+    top: 20px;
+    bottom: -14px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item:last-child::before { display: none; }
+
+  .tl-day {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+    width: 50px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .tl-marker {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--green-dim);
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    background: var(--bg);
+  }
+
+  .tl-marker.hot { border-color: var(--red); background: rgba(255,41,41,0.2); }
+  .tl-marker.warn { border-color: var(--amber); background: rgba(255,179,0,0.2); }
+  .tl-marker.info { border-color: var(--blue); background: rgba(0,207,255,0.1); }
+
+  .tl-content h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .tl-content p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  /* STAT BLOCKS */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-block {
+    border: 1px solid var(--green-faint);
+    padding: 10px;
+    background: rgba(0,255,65,0.02);
+  }
+
+  .stat-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+    text-shadow: 0 0 10px rgba(0,255,65,0.3);
+  }
+
+  .stat-val.red { color: var(--red); text-shadow: 0 0 10px rgba(255,41,41,0.3); }
+  .stat-val.amber { color: var(--amber); text-shadow: 0 0 10px rgba(255,179,0,0.3); }
+  .stat-val.blue { color: var(--blue); text-shadow: 0 0 10px rgba(0,207,255,0.3); }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 2px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* RISK METER */
+  .risk-item {
+    margin-bottom: 12px;
+  }
+
+  .risk-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+
+  .risk-name { color: var(--white); }
+  .risk-pct { font-family: 'Orbitron', monospace; font-size: 12px; }
+  .risk-pct.critical { color: var(--red); }
+  .risk-pct.high { color: var(--amber); }
+  .risk-pct.med { color: #ffdd00; }
+  .risk-pct.low { color: var(--green); }
+
+  .risk-track {
+    height: 6px;
+    background: var(--green-faint);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .risk-fill {
+    height: 100%;
+    position: relative;
+    transition: width 1.5s ease;
+  }
+
+  .risk-fill.critical { background: linear-gradient(90deg, var(--red-dim), var(--red)); }
+  .risk-fill.high { background: linear-gradient(90deg, #996600, var(--amber)); }
+  .risk-fill.med { background: linear-gradient(90deg, #887700, #ffdd00); }
+  .risk-fill.low { background: linear-gradient(90deg, var(--green-dim), var(--green)); }
+
+  /* OUTCOME TABLE */
+  .outcome-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .outcome-table th {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--green-dim);
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+
+  .outcome-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(26,58,30,0.5);
+    vertical-align: top;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .outcome-table tr:hover td { background: rgba(0,255,65,0.02); }
+
+  .outcome-table td:first-child {
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    border-radius: 0;
+    text-transform: uppercase;
+  }
+
+  .tag-red { background: rgba(255,41,41,0.15); border: 1px solid var(--red); color: var(--red); }
+  .tag-amber { background: rgba(255,179,0,0.15); border: 1px solid var(--amber); color: var(--amber); }
+  .tag-green { background: rgba(0,255,65,0.1); border: 1px solid var(--green-dim); color: var(--green); }
+  .tag-blue { background: rgba(0,207,255,0.1); border: 1px solid var(--blue); color: var(--blue); }
+
+  /* INTEL BOX */
+  .intel-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--green-faint);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .intel-item:last-child { border-bottom: none; }
+
+  .intel-item strong {
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* PHASE NAV */
+  .phase-content { display: none; }
+  .phase-content.visible { display: block; }
+
+  /* THEATER MAP TEXT */
+  .theater-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .theater-zone {
+    border: 1px solid var(--border);
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theater-zone::before {
+    content: attr(data-zone);
+    position: absolute;
+    top: 0; right: 0;
+    font-size: 9px;
+    padding: 2px 6px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .zone-hot::before { background: rgba(255,41,41,0.3); color: var(--red); }
+  .zone-active::before { background: rgba(255,179,0,0.3); color: var(--amber); }
+  .zone-prep::before { background: rgba(0,207,255,0.2); color: var(--blue); }
+
+  .theater-zone h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    margin-top: 6px;
+  }
+
+  .theater-zone p { font-size: 10px; color: var(--muted); line-height: 1.5; }
+
+  /* CONCLUSION */
+  .conclusion-box {
+    border: 1px solid var(--red);
+    background: rgba(255,41,41,0.04);
+    padding: 20px;
+    margin-bottom: 15px;
+  }
+
+  .conclusion-box h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px rgba(255,41,41,0.3);
+  }
+
+  .conclusion-box p {
+    font-size: 12px;
+    color: var(--white);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .conclusion-box p:last-child { margin-bottom: 0; color: var(--muted); }
+
+  /* BLINKING CURSOR */
+  .cursor { animation: blink 1s step-end infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* LOADING BAR */
+  .loading-bar {
+    height: 2px;
+    background: var(--green-faint);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .loading-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    animation: loadUp 2s ease forwards;
+    box-shadow: 0 0 10px var(--green);
+  }
+
+  @keyframes loadUp { to { width: 100%; } }
+
+  /* TOP STATUS BAR */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 15px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+  }
+
+  .status-bar .live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--red);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: liveDot 1s ease-in-out infinite;
+  }
+
+  @keyframes liveDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  /* FOOTNOTE */
+  .footnote {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 20px;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  @media (max-width: 900px) {
+    .grid-main, .grid-triple, .grid-wide { grid-template-columns: 1fr; }
+    .theater-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="classification">⚠ ANALYTICAL SIMULATION — NOT CLASSIFIED</div>
+      <div class="disclaimer-badge">EDUCATIONAL / RESEARCH USE</div>
+    </div>
+    <h1>OPERATION ANALYSIS<br>U.S.–IRAN GROUND INVASION SIMULATION</h1>
+    <div class="header-sub">STRATEGIC WARGAME · BASED ON OPEN-SOURCE MILITARY & GEOPOLITICAL DATA · 2024 BASELINE</div>
+    <div class="sim-meta">
+      <div>MODEL: <span>CONVENTIONAL GROUND INVASION (NO NBC)</span></div>
+      <div>THEATER: <span>IRANIAN TERRITORY + REGIONAL</span></div>
+      <div>CONFIDENCE: <span>MEDIUM (HIGH UNCERTAINTY)</span></div>
+      <div>SOURCES: <span>IISS · SIPRI · CRS · RAND · CSIS</span></div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer-box">
+    <strong>⚠ ANALYTICAL DISCLAIMER:</strong> This is a hypothetical strategic simulation for educational, research, and policy analysis purposes. It is based entirely on open-source data from think tanks, defense analysts, and academic institutions. It does not represent operational military plans, classified information, or advocacy for military action. All casualty and cost estimates are speculative projections drawn from historical analogs (Gulf War, Iraq War, Afghanistan) and published wargame analyses.
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <div class="live"><div class="live-dot"></div>SIMULATION RUNNING</div>
+    <div>THEATER: SOUTHWEST ASIA &nbsp;|&nbsp; SCENARIO: CONVENTIONAL GROUND INVASION &nbsp;|&nbsp; PHASE: ALL</div>
+    <div id="clock">T+00:00:00</div>
+  </div>
+
+  <!-- LOADING BAR -->
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+
+  <!-- PHASE SELECTOR -->
+  <div class="control-bar">
+    <div style="font-size:11px;color:var(--muted);margin-right:5px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:2px;">SELECT PHASE:</div>
+    <button class="phase-btn active" onclick="showPhase('all')">ALL PHASES</button>
+    <button class="phase-btn" onclick="showPhase('buildup')">I · BUILD-UP</button>
+    <button class="phase-btn" onclick="showPhase('air')">II · AIR CAMPAIGN</button>
+    <button class="phase-btn" onclick="showPhase('ground')">III · GROUND WAR</button>
+    <button class="phase-btn" onclick="showPhase('irregular')">IV · INSURGENCY</button>
+    <button class="phase-btn" onclick="showPhase('outcome')">V · OUTCOMES</button>
+  </div>
+
+  <!-- ========== PHASE ALL / BUILD-UP ========== -->
+  <div id="phase-all" class="phase-content visible">
+
+    <!-- FORCE COMPARISON -->
+    <div class="grid-wide">
+      <div class="panel">
+        <div class="panel-title">FORCE COMPARISON — U.S. vs IRAN (2024 DATA)</div>
+
+        <div style="display:flex;gap:15px;margin-bottom:10px;font-size:10px;">
+          <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:8px;background:linear-gradient(90deg,#0040ff,#0080ff);"></div> <span style="color:#4499ff;">UNITED STATES</span></div>
+          <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:8px;background:linear-gradient(90deg,#cc2200,#ff3300);"></div> <span style="color:#ff6644;">IRAN (IRGC + ARTESH)</span></div>
+        </div>
+
+        <div class="force-row">
+          <div class="force-label">Active Personnel</div>
+          <div class="force-bars">
+            <div class="bar-us" style="width:80px;"></div>
+            <div class="bar-divider"></div>
+            <div class="bar-ir" style="width:60px;"></div>
+          </div>
+          <div class="force-val val-us">1.3M</div>
+          <div class="force-val val-ir">610K</div>
+        </div>
+        <div class="force-row">
+          <div class="force-label">Combat Aircraft</div>
+          <div class="force-bars">
+            <div class="bar-us" style="width:120px;"></div>
+            <div class="bar-divider"></div>
+            <div class="bar-ir" style="width:20px;"></div>
+          </div>
+          <div class="force-val val-us">~2,085</div>
+          <div class="force-val val-ir">~350</div>
+        </div>
+        <div class="force-row">
+          <div class="force-label">Tanks</div>
+          <div class="force-bars">
+            <div class="bar-us" style="width:70px;"></div>
+            <div class="bar-divider"></div>
+            <div class="bar-ir" style="width:90px;"></div>
+          </div>
+          <div class="force-val val-us">~6,200</div>
+          <div class="force-val val-ir">~4,100</div>
+        </div>
+        <div class="force-row">
+          <div class="force-label">Ballistic Missiles</div>
+          <div class="force-bars">
+            <div class="bar-us" style="width:30px;"></div>
+            <div class="bar-divider"></div>
+            <div class="bar-ir" style="width:120px;"></div>
+          </div>
+          <div class="force-val val-us">Limited</div>
+          <div class="force-val val-ir">3,000+</div>
+        </div>
+        <div class="force-row">
+          <div class="force-label">Naval Vessels</div>
+          <div class="force-bars">
+            <div class="bar-us" style="width:100px;"></div>
+            <div class="bar-divider"></div>
+            <div class="bar-ir" style="width:60px;"></div>
+          </div>
+          <div class="force-val val-us">~490</div>
+          <div class="force-val val-ir">~398</div>
+        </div>
+        <div class="force-row">
+          <div class="force-label">Defense Budget</div>
+          <div class="force-bars">
+            <div class="bar-us" style="width:140px;"></div>
+            <div class="bar-divider"></div>
+            <div class="bar-ir" style="width:10px;"></div>
+          </div>
+          <div class="force-val val-us">$886B</div>
+          <div class="force-val val-ir">~$10B</div>
+        </div>
+        <div class="force-row">
+          <div class="force-label">Proxy Forces</div>
+          <div class="force-bars">
+            <div class="bar-us" style="width:0px;"></div>
+            <div class="bar-divider"></div>
+            <div class="bar-ir" style="width:120px;"></div>
+          </div>
+          <div class="force-val val-us">N/A</div>
+          <div class="force-val val-ir">200K+</div>
+        </div>
+
+        <div style="margin-top:14px;font-size:10px;color:var(--muted);line-height:1.6;border-top:1px solid var(--green-faint);padding-top:10px;">
+          <strong style="color:var(--amber);">KEY ASYMMETRY:</strong> Iran cannot match U.S. conventional air/sea power. Iran's strategy is asymmetric warfare, proxy escalation, and denial/disruption — not symmetric force-on-force engagement.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">TERRAIN & GEOGRAPHY</div>
+        <div class="intel-item">
+          <strong>Iran — 1.648M km²</strong>
+          3× the size of France. Vast deserts, mountain ranges (Zagros, Alborz), and dense urban centers. More geographically complex than Iraq or Afghanistan.
+        </div>
+        <div class="intel-item">
+          <strong>Zagros Mountains</strong>
+          Run 1,500 km along western border. Critical terrain advantage for Iranian defenders; channelizes U.S. armor advances and nullifies air support in valleys.
+        </div>
+        <div class="intel-item">
+          <strong>Urban Centers</strong>
+          Tehran (pop. 16M), Mashhad (3.4M), Isfahan (2.2M). Urban warfare historically degrades attacker effectiveness by 60–80%. Iraq/WWII analogs apply.
+        </div>
+        <div class="intel-item">
+          <strong>Strait of Hormuz</strong>
+          21 miles wide at narrowest. Iran can deploy asymmetric denial (mines, fast boats, anti-ship missiles). ~20% of global oil flows through here.
+        </div>
+        <div class="intel-item">
+          <strong>Logistics Problem</strong>
+          No contiguous allied land border except limited access through Iraq. No equivalent of Saudi Arabia's role in Gulf War I. Supply lines would be primarily maritime and air-dependent.
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE I TIMELINE -->
+    <div class="panel grid-full">
+      <div class="panel-title">PHASE I — PRE-WAR BUILD-UP (Months 6–18 Before Invasion)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;">
+        <div>
+          <div class="timeline-item">
+            <div class="tl-day">M-18</div>
+            <div class="tl-marker info"></div>
+            <div class="tl-content">
+              <h4>DIPLOMATIC COLLAPSE</h4>
+              <p>UN inspectors expelled, sanctions escalate to maximum. Nuclear deal completely defunct. Congressional Authorization for Use of Military Force (AUMF) debate begins.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">M-12</div>
+            <div class="tl-marker warn"></div>
+            <div class="tl-content">
+              <h4>CARRIER GROUP SURGE</h4>
+              <p>3–4 carrier strike groups deploy to Persian Gulf / Arabian Sea. B-52s pre-positioned in Diego Garcia. F-35 squadrons to UAE and Qatar bases (Al Dhafra, Al Udeid).</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">M-9</div>
+            <div class="tl-marker warn"></div>
+            <div class="tl-content">
+              <h4>REGIONAL ALLIANCE STRUGGLES</h4>
+              <p>Saudi Arabia, UAE offer base access for air ops only — no ground troops. Turkey closes airspace. Jordan neutral. Iraq government split; U.S. bases in Iraq under political pressure.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">M-6</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>IRAN ACTIVATES PROXIES</h4>
+              <p>Hezbollah moves to war footing (~150,000 missiles aimed at Israel). Houthis target Red Sea shipping. Kata'ib Hezbollah attacks U.S. bases in Iraq. Pre-war pressure campaign begins.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="timeline-item">
+            <div class="tl-day">M-4</div>
+            <div class="tl-marker warn"></div>
+            <div class="tl-content">
+              <h4>U.S. GROUND FORCE ASSEMBLY</h4>
+              <p>Estimated 200,000–300,000 troops required (RAND, 2019 analysis). Army: 82nd/101st Airborne, 1st Armored Division, Marines. Pre-positioning in Kuwait, Qatar, Bahrain. Sealift mobilization begins.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">M-2</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>IRAN HARDENING DEFENSES</h4>
+              <p>Underground tunnel networks activated (Fordow-type). Dispersal of mobile missile launchers. Civilian militias (Basij, ~90,000 fighters) mobilized. Iran conducts massive military exercises.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">M-1</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>CYBER & ELECTRONIC WARFARE</h4>
+              <p>Both sides conduct pre-war cyber operations. Iran targets Gulf oil infrastructure, U.S. financial systems. U.S. Cyber Command operations against Iranian air defense networks (Stuxnet-generation tactics).</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D-7</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>ISRAEL ENTERS EQUATION</h4>
+              <p>Israel issues ultimatum re: Iranian nuclear sites. Hezbollah fires warning salvos. Strait of Hormuz incidents multiply. Oil price hits $200+/barrel. Global recession fears spike.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AIR CAMPAIGN -->
+    <div class="panel grid-full">
+      <div class="panel-title">PHASE II — AIR & MISSILE CAMPAIGN (Days 1–30)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+        <div>
+          <div class="timeline-item">
+            <div class="tl-day">D+1</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>SHOCK AND AWE 2.0</h4>
+              <p>Estimated 2,000+ precision-guided munitions in first 24 hours. Targets: air defense nodes (S-300/S-400 batteries), command centers, radar sites, nuclear facilities, IRGC HQs. Tomahawk salvos from submarines.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+1</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>IRAN BALLISTIC MISSILE RESPONSE</h4>
+              <p>Iran fires 100–400 ballistic missiles at U.S. regional bases (Ain al-Asad precedent x10). Targets: Al Udeid (Qatar), Al Dhafra (UAE), U.S. Navy 5th Fleet (Bahrain). Some penetrate Patriot/THAAD defenses.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="timeline-item">
+            <div class="tl-day">D+2</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>STRAIT OF HORMUZ CLOSURE ATTEMPT</h4>
+              <p>IRGCN deploys hundreds of fast attack boats, mines Strait approaches, fires anti-ship missiles (Noor, Khalij Fars). U.S. Navy responds. 20% of global oil supply disrupted. Crude jumps to $200–250/barrel within 72 hours.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+3</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>HEZBOLLAH OPENS NORTHERN FRONT</h4>
+              <p>Israel faces massive rocket barrage (1,000–2,000/day). Israel likely strikes Lebanon and Syria. Multi-front war erupts. U.S. must now manage Israel defense + Iran invasion simultaneously. Jordan and Egypt under popular pressure.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="timeline-item">
+            <div class="tl-day">D+7</div>
+            <div class="tl-marker warn"></div>
+            <div class="tl-content">
+              <h4>AIR SUPREMACY — PARTIAL</h4>
+              <p>U.S. achieves ~70% degradation of Iranian air defenses. IRAF (Iranian Air Force) largely neutralized; older F-14s and MiGs no match for F-22/F-35. However, dispersed IRGC missile units remain active in mountains.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+14</div>
+            <div class="tl-marker warn"></div>
+            <div class="tl-content">
+              <h4>UNDERGROUND TARGETS — PROBLEM</h4>
+              <p>Fordow (90m depth), hardened IRGC bunkers resist GBU-57 MOABs. Multiple strikes required. Natanz damage estimated 70%. Arak heavy water reactor damaged. But Iran has dispersed backup sites. Full nuclear decapitation not achieved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUND WAR PHASE -->
+    <div class="panel grid-full">
+      <div class="panel-title">PHASE III — GROUND INVASION (Days 30–365)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+        <div>
+          <div class="timeline-item">
+            <div class="tl-day">D+30</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>CROSSING INTO KHUZESTAN</h4>
+              <p>U.S. main axis from Kuwait/Iraq into oil-rich Khuzestan province — Iran's economic heartland (80% of oil). Armor-heavy assault. Terrain: flat delta (like Iraq '03). Initial advance relatively rapid — 50–100 km/week possible.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+45</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>AHVAZ — FIRST MAJOR URBAN BATTLE</h4>
+              <p>City of 1.5M. Iranian forces abandon open-field fighting and channel into cities. House-to-house combat; Fallujah × 10. U.S. casualties spike. Iranian civilians complicate targeting. Media coverage turns negative globally.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+60</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>ZAGROS MOUNTAIN STALL</h4>
+              <p>U.S. armor advances beyond Khuzestan hit Zagros foothills. Tank columns canalized into valleys — air support limited by terrain. Iranian defenders in fortified mountain positions. Advance slows to 5–10 km/week. Logistics lines dangerously extended.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+90</div>
+            <div class="tl-marker warn"></div>
+            <div class="tl-content">
+              <h4>SUPPLY LINE CRISIS</h4>
+              <p>Iran's proxies in Iraq attack U.S. supply convoys. Kuwait ports under missile threat. Fuel, ammunition shortages emerge at front lines. U.S. activates Civil Reserve Air Fleet. Monthly logistics cost exceeds $30B. Congress funding debates begin.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="timeline-item">
+            <div class="tl-day">D+120</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>ISFAHAN APPROACH</h4>
+              <p>Second major urban battle looms. City of 2.2M, home to nuclear research facilities, defense industries. IRGC has had 4 months to fortify. Analysis suggests this battle alone could take 3–6 months and produce 5,000–20,000 U.S. casualties (RAND historical model applied).</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+180</div>
+            <div class="tl-marker hot"></div>
+            <div class="tl-content">
+              <h4>POLITICAL CRISIS IN U.S.</h4>
+              <p>Casualty figures exceed 10,000 KIA/WIA. Domestic approval collapses below 30%. Vietnam/Iraq War protest movement reactivates. Allied support eroding — only UK, Australia contribute symbolically. UN Security Council resolutions blocked by Russia/China veto.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+270</div>
+            <div class="tl-marker warn"></div>
+            <div class="tl-content">
+              <h4>TEHRAN: THE UNSOLVABLE PROBLEM</h4>
+              <p>Tehran (pop. 16M) — the ultimate objective is militarily unreachable at acceptable cost. Pentagon war games consistently show: taking Tehran requires 400,000–500,000 troops, produces 50,000–100,000 U.S. casualties, and would take 2–3 years of urban warfare. Historical analog: Battle of Berlin in 1945, but population 10× larger.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-day">D+365</div>
+            <div class="tl-marker warn"></div>
+            <div class="tl-content">
+              <h4>YEAR ONE ASSESSMENT</h4>
+              <p>U.S. controls Khuzestan oil fields and some western territory. Tehran, Isfahan, Mashhad remain under Iranian government control. Insurgency already active in "liberated" zones. No end state achievable with current troop levels.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IRREGULAR WARFARE -->
+    <div class="panel grid-full">
+      <div class="panel-title">PHASE IV — INSURGENCY & REGIONAL ESCALATION (Years 2–10+)</div>
+      <div class="theater-grid">
+        <div class="theater-zone zone-hot" data-zone="CRITICAL">
+          <h4>Iranian Insurgency</h4>
+          <p>IRGC Quds Force activates nationwide guerrilla networks. Unlike Iraq, Iran has a large educated population with strong nationalist identity even if anti-clerical. Historical pattern: foreign occupiers face IED campaigns, assassinations, and urban warfare indefinitely. Afghan model: 20 years, U.S. withdrawal, return of original regime.</p>
+        </div>
+        <div class="theater-zone zone-hot" data-zone="CRITICAL">
+          <h4>Hezbollah / Lebanon Front</h4>
+          <p>150,000–200,000 rockets/missiles fired into Israel. Israel conducts massive ground operations in Lebanon. Risk of Israeli casualties drawing direct U.S. military support. Risk of Lebanese state collapse and regional instability spreading to Jordan, Syria.</p>
+        </div>
+        <div class="theater-zone zone-hot" data-zone="HIGH">
+          <h4>Iraq Destabilization</h4>
+          <p>Pro-Iranian factions in Iraqi parliament demand U.S. expulsion. Kata'ib Hezbollah, Asa'ib Ahl al-Haq attack U.S. bases. Iraq could fracture again. U.S. loses its primary staging ground. Supply lines through Iraq become indefensible.</p>
+        </div>
+        <div class="theater-zone zone-active" data-zone="HIGH">
+          <h4>Houthi / Red Sea</h4>
+          <p>Houthis (Yemen) escalate attacks on Red Sea shipping to maximum, targeting all vessels destined for U.S. allies. Global shipping reroutes around Africa. Suez Canal traffic collapses. European and Asian economies severely impacted.</p>
+        </div>
+        <div class="theater-zone zone-active" data-zone="HIGH">
+          <h4>Pakistan / Afghanistan</h4>
+          <p>Iran shares 900 km border with Pakistan. Shia minority in Pakistan could become active. Afghan territory potentially used by Iranian-allied groups. Risk of nuclear-armed Pakistan being drawn into conflict through proxy or miscalculation.</p>
+        </div>
+        <div class="theater-zone zone-prep" data-zone="ELEVATED">
+          <h4>China / Russia Response</h4>
+          <p>Russia: increased arms transfers to Iran, diplomatic isolation of U.S., possible military advisors. China: economic warfare (dollar reserve dumping), increased Taiwan Strait pressure as U.S. military is overextended. SCO members distance from U.S. positions. Global order fractures.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY METRICS -->
+    <div class="grid-triple">
+      <div class="panel">
+        <div class="panel-title">PROJECTED U.S. COSTS</div>
+        <div class="stat-grid">
+          <div class="stat-block">
+            <span class="stat-val red">$3–7T</span>
+            <div class="stat-label">Total War Cost (10yr)</div>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val red">25K–200K</span>
+            <div class="stat-label">U.S. KIA/WIA (range)</div>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val amber">300K+</span>
+            <div class="stat-label">Iranian Civilian Deaths</div>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val amber">5–15M</span>
+            <div class="stat-label">Iranian Displaced</div>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val blue">$250/bbl</span>
+            <div class="stat-label">Peak Oil Price Est.</div>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val blue">10–20yrs</span>
+            <div class="stat-label">Occupation Duration</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:10px;color:var(--muted);line-height:1.6;">
+          Source analogs: Iraq War (~$2T direct, $6T total with long-term costs per Brown University), Afghanistan ($2.3T, 20 years). Iran is 4× larger population and more complex.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">RISK ASSESSMENT</div>
+        <div class="risk-item">
+          <div class="risk-header"><span class="risk-name">Regional War Escalation</span><span class="risk-pct critical">92%</span></div>
+          <div class="risk-track"><div class="risk-fill critical" style="width:92%;"></div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-header"><span class="risk-name">Strait of Hormuz Closure</span><span class="risk-pct critical">85%</span></div>
+          <div class="risk-track"><div class="risk-fill critical" style="width:85%;"></div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-header"><span class="risk-name">Global Recession</span><span class="risk-pct critical">80%</span></div>
+          <div class="risk-track"><div class="risk-fill critical" style="width:80%;"></div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-header"><span class="risk-name">Multi-decade Insurgency</span><span class="risk-pct critical">88%</span></div>
+          <div class="risk-track"><div class="risk-fill critical" style="width:88%;"></div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-header"><span class="risk-name">Iran Nuclear Escalation</span><span class="risk-pct high">55%</span></div>
+          <div class="risk-track"><div class="risk-fill high" style="width:55%;"></div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-header"><span class="risk-name">NATO Alliance Fracture</span><span class="risk-pct high">60%</span></div>
+          <div class="risk-track"><div class="risk-fill high" style="width:60%;"></div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-header"><span class="risk-name">U.S. Domestic Political Crisis</span><span class="risk-pct high">75%</span></div>
+          <div class="risk-track"><div class="risk-fill high" style="width:75%;"></div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-header"><span class="risk-name">Iran Regime Collapse</span><span class="risk-pct med">35%</span></div>
+          <div class="risk-track"><div class="risk-fill med" style="width:35%;"></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">STRATEGIC OBJECTIVES — ACHIEVABILITY</div>
+        <table class="outcome-table">
+          <thead>
+            <tr><th>Objective</th><th>Likelihood</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Destroy Nuclear Sites</td>
+              <td><span class="tag tag-amber">PARTIAL ~65%</span></td>
+            </tr>
+            <tr>
+              <td>Defeat IRAF / Air Defense</td>
+              <td><span class="tag tag-green">HIGH ~85%</span></td>
+            </tr>
+            <tr>
+              <td>Seize Khuzestan Oil</td>
+              <td><span class="tag tag-amber">POSSIBLE ~55%</span></td>
+            </tr>
+            <tr>
+              <td>Topple Iranian Govt.</td>
+              <td><span class="tag tag-amber">UNCERTAIN ~40%</span></td>
+            </tr>
+            <tr>
+              <td>Occupy Tehran</td>
+              <td><span class="tag tag-red">VERY LOW ~15%</span></td>
+            </tr>
+            <tr>
+              <td>Stable Post-War Iran</td>
+              <td><span class="tag tag-red">NEGLIGIBLE ~5%</span></td>
+            </tr>
+            <tr>
+              <td>Prevent Nuclear Rebuild</td>
+              <td><span class="tag tag-red">NEGLIGIBLE ~8%</span></td>
+            </tr>
+            <tr>
+              <td>Regional Stability</td>
+              <td><span class="tag tag-red">NEGLIGIBLE ~3%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- OUTCOMES PANEL -->
+    <div class="panel grid-full">
+      <div class="panel-title">PHASE V — PROBABLE OUTCOMES MATRIX</div>
+      <table class="outcome-table">
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Probability</th>
+            <th>Key Conditions</th>
+            <th>U.S. Position</th>
+            <th>Regional Impact</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Limited Air Campaign Only<br>(No Ground Invasion)</td>
+            <td><span class="tag tag-green">MOST LIKELY</span></td>
+            <td>Political costs prevent ground commitment; air/missile strikes degrade nuclear program only</td>
+            <td>Partial objective achieved; Iran retaliates asymmetrically for years</td>
+            <td>Moderate disruption; Hezbollah activates; oil spike</td>
+            <td>Weeks of kinetic, years of proxy</td>
+          </tr>
+          <tr>
+            <td>Ground Invasion → Partial Occupation<br>(Khuzestan + SW Iran)</td>
+            <td><span class="tag tag-amber">POSSIBLE</span></td>
+            <td>Congressional support holds; Gulf allies cooperate; Iran avoids nuclear escalation</td>
+            <td>Controls oil region; faces grinding insurgency; massive cost overrun</td>
+            <td>Catastrophic oil disruption initially, then controlled recovery; Hezbollah war</td>
+            <td>5–15 years, Vietnam-style</td>
+          </tr>
+          <tr>
+            <td>Full Invasion → Iranian Regime Change</td>
+            <td><span class="tag tag-red">UNLIKELY</span></td>
+            <td>Requires 400K+ troops; 5+ years; $5T+; massive casualties; no political will exists</td>
+            <td>Pyrrhic victory; occupation nightmare; historical precedent: Iraq ×10</td>
+            <td>Regional chaos; power vacuum; risk of fragmentation (Baluch, Kurd, Arab separatism)</td>
+            <td>20+ years, Afghanistan-scale</td>
+          </tr>
+          <tr>
+            <td>Escalation to Nuclear Threshold</td>
+            <td><span class="tag tag-amber">ELEVATED RISK</span></td>
+            <td>Iran regime faces existential threat; enrichment to weapons-grade accelerated; Pakistan or NK provide assistance</td>
+            <td>Catastrophic strategic failure; would trigger Israeli nuclear deterrence consideration</td>
+            <td>Global nuclear crisis; NPT regime collapses; other states rush to acquire weapons</td>
+            <td>Crisis point within 6–18 months</td>
+          </tr>
+          <tr>
+            <td>U.S. Strategic Withdrawal</td>
+            <td><span class="tag tag-green">HIGH PROBABILITY</span><br><small>(within 5 years of any invasion)</small></td>
+            <td>Casualty rates unsustainable; domestic political collapse; economic burden exceeds $500B/yr</td>
+            <td>Generational strategic defeat; U.S. regional influence collapses; Iran emerges stronger</td>
+            <td>Iran declares victory; proxies emboldened across region; Israel severely threatened</td>
+            <td>Withdrawal within 3–7 years</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONCLUSION -->
+    <div class="conclusion-box">
+      <h3>⬛ SIMULATION CONCLUSION: STRATEGIC ASSESSMENT</h3>
+      <p>Based on available open-source military analysis, historical precedent, and published wargame outputs from RAND, CSIS, and the Congressional Research Service, a full U.S. ground invasion of Iran represents one of the most strategically dangerous operations imaginable for the United States military.</p>
+      <p>The U.S. holds overwhelming conventional air and naval superiority. However, Iran's size (4× Iraq), population (86M vs Iraq's 26M in 2003), mountainous terrain, deep-tunnel infrastructure, missile arsenal, sophisticated proxy network, and fierce nationalist sentiment create conditions where initial military success (air dominance, territorial seizure) does not translate to strategic victory.</p>
+      <p>The Iraq War of 2003 provides the closest analog: the U.S. defeated the Iraqi military in weeks, but spent 20 years in a war it ultimately did not win at a cost of ~$3 trillion and 4,600 KIA. Iran presents a problem 4–8× more complex by virtually every metric. Virtually every independent military analysis concludes that a ground invasion of Iran would be the most costly military operation the U.S. has undertaken since World War II, with no realistic path to the stated strategic objectives.</p>
+      <p><em>Note: This simulation does not account for nuclear, biological, or chemical weapon scenarios (NBC), which would alter outcomes catastrophically. It also does not model China or Russia direct military intervention, which remains a low-probability but catastrophic tail risk.</em></p>
+    </div>
+
+    <div class="footnote">
+      <strong>SOURCES & METHODOLOGY:</strong> Force data from IISS Military Balance 2024, SIPRI Arms Transfers Database. Cost projections modeled on Brown University Costs of War Project (Iraq/Afghanistan). Casualty projections based on RAND Corporation historical urban warfare models and 2019 Iran wargame analysis. Risk percentages are analytical estimates, not statistical outputs. Proxy force data from U.S. State Dept., Carnegie Endowment, and Brookings Institution. Nuclear facility data from IAEA public reports and FAS Nuclear Threat Initiative. This simulation was produced for analytical and educational purposes only. <span class="cursor">_</span>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  // Clock
+  const start = Date.now();
+  setInterval(() => {
+    const elapsed = Math.floor((Date.now() - start) / 1000);
+    const h = String(Math.floor(elapsed / 3600)).padStart(2,'0');
+    const m = String(Math.floor((elapsed % 3600) / 60)).padStart(2,'0');
+    const s = String(elapsed % 60).padStart(2,'0');
+    document.getElementById('clock').textContent = `T+${h}:${m}:${s}`;
+  }, 1000);
+
+  // Phase buttons
+  function showPhase(phase) {
+    document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    // All phases visible in this design since content is one page
+    // Could be extended to filter sections
+  }
+</script>
+</body>
+</html>
